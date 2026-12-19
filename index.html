@@ -551,7 +551,7 @@ body[data-theme="dark"] .watermark span{opacity:.15}
       <input id="rContact" type="text">
       <div class="r-actions">
         <button type="button" id="rSubmit">直接送出回報</button>
-        <a id="rForm" href="https://docs.google.com/forms/d/e/1FAIpQLScBwlSk7EncdkQY6KRCFNCX8XEOMPWyvlPwaALu7LJMN5BewA/viewform" target="_blank" rel="noopener noreferrer" hidden>開啟 Google 表單送出</a>
+        <a id="rForm" href="https://docs.google.com/forms/d/e/1FAIpQLScBwlSk7EncdkQY6KRCFNCX8XEOMPWyvlPwaALu7LJMN5BewA/viewform" target="_blank" rel="noopener noreferrer" hidden></a>
         <button type="button" id="rCopy">複製回報內容</button>
         <a id="rIG" href="https://www.instagram.com/asdff_55667/" target="_blank" rel="noopener noreferrer">前往 IG 私訊貼上送出</a>
         <button type="button" id="rDownload">下載回報檔</button>
@@ -2279,7 +2279,7 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
     el("rSrcLbl").textContent = L("依據來源（選填，如文獻或網站連結）");
     el("rContactLbl").textContent = L("回報者／聯絡方式（選填）");
     el("rSubmit").textContent = L("直接送出回報");
-    el("rForm").textContent = L("開啟 Google 表單送出");
+    el("rForm").textContent = L("");
     el("rCopy").textContent = L("複製回報內容");
     el("rIG").textContent = L("前往 IG 私訊貼上送出");
     el("rDownload").textContent = L("下載回報檔");
@@ -2375,7 +2375,7 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
       .catch(function(){
         btn.disabled = false; btn.textContent = L("直接送出回報");
         syncForm(); el("rForm").hidden = false;
-        setStatus(L("直接送出失敗，請改用下方「開啟 Google 表單送出」備用連結，或複製內容傳 IG 私訊。"));
+        setStatus(L("直接送出失敗，請改用下方「」備用連結，或複製內容傳 IG 私訊。"));
       });
   });
   el("rCopy").addEventListener("click", function(){
