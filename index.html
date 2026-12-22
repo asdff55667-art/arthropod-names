@@ -248,7 +248,9 @@ footer .fold-body{font-size:12.5px;line-height:1.8;color:var(--muted)}
 .r-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .r-actions button,.r-actions a{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;
   border-radius:12px;border:0;cursor:pointer;font-size:14.5px;font-weight:700;text-decoration:none;text-align:center;padding:6px 10px}
-#rForm{flex:1 1 100%;background:var(--green);color:var(--on-accent)}
+#rSubmit{flex:1 1 100%;background:var(--green);color:var(--on-accent)}
+#rSubmit:disabled{opacity:.65;cursor:default}
+#rStatus{margin-top:12px}
 #rCopy{background:var(--chip);color:var(--green-deep);border:1px solid var(--line)}
 #rIG{background:var(--amber);color:#fff6e4}
 #rDownload{background:var(--chip);color:var(--green-deep);border:1px solid var(--line)}
@@ -345,9 +347,69 @@ body[data-theme="dark"] .watermark span{opacity:.15}
   header{padding-top:50px}
   html[lang="en"] .ig-note,html[lang="en"] .ig-sep{display:none}
 }
+/* ===== Christmas preview (space-only preview, not yet published) ===== */
+body.xmas{
+  --bg:#f4ead2; --bg2:#0e3b24; --card:#fbf3dd; --ink:#33241a; --muted:#77644a;
+  --line:#cdb27e; --green:#1c5c38; --green-deep:#12402a; --amber:#b02a22; --amber-bg:#f3d9a4;
+  --chip:#eee0bd; --mark:#f0c75e; --shadow:0 1px 6px rgba(46,32,8,.18);
+  --toast-bg:#7a1f1a; --toast-ink:#fdf3da;
+  --band:#cfe0bd; --band-alt:#e7d9ae; --card-alt:#f3e6c6;
+  --gcount-bg:rgba(255,248,230,.88); --deco:#2e7d4f; --deco2:#c9a24d;
+}
+body.xmas[data-theme="dark"]{
+  --bg:#1d1710; --bg2:#0a2417; --card:#2a2115; --ink:#ecdabf; --muted:#b59672;
+  --line:#4c3921; --green:#2e7d4f; --green-deep:#a8d5b5; --amber:#e88a7d; --amber-bg:#4a2c17;
+  --chip:#3a2a18; --mark:#7c5716;
+  --band:#2c4429; --band-alt:#342613; --card-alt:#342619;
+  --toast-bg:#e9d2a6; --toast-ink:#2b1c0d;
+  --gcount-bg:rgba(18,11,5,.55); --deco:#3f7d52; --deco2:#8f6c3e;
+}
+body.xmas header h1{color:#f7ecd2}
+body.xmas header .sub{color:#dccda6}
+body.xmas header .sub b{color:#f0c75e}
+.xmas-lights{display:flex;justify-content:space-between;align-items:flex-start;
+  max-width:760px;margin:16px auto 0;padding:0 6px;height:20px;pointer-events:none}
+.xmas-lights i{position:relative;width:9px;height:13px;border-radius:50%;
+  background:#e8b64c;box-shadow:0 0 9px 2px rgba(232,182,76,.55)}
+.xmas-lights i::before{content:"";position:absolute;left:50%;top:-7px;width:1.5px;height:7px;
+  background:rgba(20,40,26,.65);transform:translateX(-50%)}
+.xmas-lights i:nth-child(3n){background:#c93a30;box-shadow:0 0 9px 2px rgba(201,58,48,.5)}
+.xmas-lights i:nth-child(4n){background:#f3e9d2;box-shadow:0 0 8px 2px rgba(243,233,210,.5)}
+.xmas-lights i:nth-child(5n){background:#3f9e63;box-shadow:0 0 9px 2px rgba(63,158,99,.5)}
+.xmas-hero{margin:10px auto 2px;max-width:880px}
+.xmas-hero img{display:block;width:100%;height:auto;border-radius:18px;
+  border:1px solid rgba(240,199,94,.55);box-shadow:0 10px 30px rgba(10,30,18,.35)}
+.xmas-hero figcaption{margin-top:8px;font-size:12px;line-height:1.6;color:var(--muted);text-align:center}
+@media(max-width:560px){.xmas-hero img{border-radius:14px}.xmas-lights{margin-top:12px}}
+@media (prefers-reduced-motion:reduce){.xmas-lights i{box-shadow:none}}
+/* ===== Merged title + Christmas image banner ===== */
+.hero-en{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:11px;letter-spacing:.3em}
+body.xmas{overflow-x:clip}
+body.xmas .hero-merged{margin:30px 0 2px;width:100vw;max-width:100vw;
+  margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);
+  background:linear-gradient(180deg,#0e3a23,#092a19);
+  border-top:1px solid rgba(240,199,94,.55);border-bottom:1px solid rgba(240,199,94,.55);
+  border-radius:0;overflow:hidden;
+  box-shadow:0 10px 30px rgba(10,30,18,.35)}
+body.xmas .hero-merged .xmas-lights{max-width:none;margin:0;padding:14px 22px 2px;height:auto}
+/* The banner image already carries the title, so the HTML title stays for
+   accessibility and language switching without showing twice. */
+body.xmas .hero-text{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap}
+body.xmas .hero-merged .xmas-hero{margin:0;max-width:none}
+body.xmas .hero-merged .xmas-hero img{width:100%;height:auto;border:0;border-radius:0;box-shadow:none}
+body.xmas .hero-info{padding:12px 18px 13px;text-align:center;background:rgba(0,0,0,.22)}
+body.xmas .hero-info .sub{margin:0 auto;font-size:13px;line-height:1.75;max-width:880px}
+body.xmas .hero-info .xmas-caption{margin:9px auto 0;padding:8px 0 0;text-align:center;font-size:12px;line-height:1.6;
+  max-width:880px;color:#cdbd93;border-top:1px solid rgba(240,199,94,.22)}
+@media(max-width:640px){
+  body.xmas .hero-merged{margin-top:24px;border-radius:0}
+  body.xmas .hero-info{padding:10px 14px 11px}
+  body.xmas .hero-info .sub{font-size:12px}
+}
 </style>
 </head>
-<body>
+<body class="xmas">
 <div class="watermark" aria-hidden="true"><div class="wm-grid"><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span></div></div>
 <div class="canopy" aria-hidden="true">
 <svg viewBox="0 0 860 150" preserveAspectRatio="none">
@@ -388,8 +450,20 @@ body[data-theme="dark"] .watermark span{opacity:.15}
     <line x1="55" y1="88" x2="55" y2="98" stroke="#b0824f"/>
     <circle cx="55" cy="99" r="2.4" fill="#b0824f"/>
   </svg>
-  <h1 id="h1">節肢動物學名表</h1>
-  <p class="sub" id="sub">捕鳥蛛共 <b>1,436</b> 條 · <b>1,217</b> 條詳細版（627 條查證照片、13 條查證不足）· 986 條有性格標註 · 依學名屬名分區 · 點卡片看照片、產地環境、成體展足與性格</p>
+  <div class="hero-merged">
+    <div class="xmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hero-text">
+      <h1 id="h1">節肢動物學名表</h1>
+      <p class="hero-en" aria-hidden="true">ARTHROPOD SCIENTIFIC NAME TABLE</p>
+    </div>
+    <figure class="xmas-hero">
+      <img src="assets/christmas-hero.webp" width="2352" height="992" alt="節肢動物學名表聖誕橫幅：四隻戴聖誕帽的捕鳥蛛，站在鋪著苔蘚與松枝的木頭上，旁有禮物與聖誕球">
+    </figure>
+    <div class="hero-info">
+      <p class="sub" id="sub">捕鳥蛛共 <b>1,436</b> 條 · <b>1,217</b> 條詳細版（627 條查證照片、13 條查證不足）· 986 條有性格標註 · 依學名屬名分區 · 點卡片看照片、產地環境、成體展足與性格</p>
+      <p class="xmas-caption">聖誕限時裝飾 · 12/23–12/26 · 此圖為 AI 生成裝飾圖，非物種查證照片</p>
+    </div>
+  </div>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="選擇學名表">
@@ -551,7 +625,6 @@ body[data-theme="dark"] .watermark span{opacity:.15}
       <input id="rContact" type="text">
       <div class="r-actions">
         <button type="button" id="rSubmit">直接送出回報</button>
-        <a id="rForm" href="https://docs.google.com/forms/d/e/1FAIpQLScBwlSk7EncdkQY6KRCFNCX8XEOMPWyvlPwaALu7LJMN5BewA/viewform" target="_blank" rel="noopener noreferrer" hidden></a>
         <button type="button" id="rCopy">複製回報內容</button>
         <a id="rIG" href="https://www.instagram.com/asdff_55667/" target="_blank" rel="noopener noreferrer">前往 IG 私訊貼上送出</a>
         <button type="button" id="rDownload">下載回報檔</button>
@@ -2271,15 +2344,14 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
   function refreshLabels(){
     btn.textContent = L("問題回報");
     el("rTitle").textContent = L("問題回報");
-    el("rNote").textContent = L("填寫後按「直接送出回報」，會直接送進我們的回報表單，不用跳轉到 Google 表單。回報會每週統整討論，確認後才決定是否更新，不會直接更改學名表。送出失敗時會出現備用連結，也可改用 IG 私訊或下載回報檔。");
+    el("rNote").textContent = L("填寫後按「直接送出回報」，會直接送進我們的回報表單，不用跳轉到 Google 表單。回報會每週統整討論，確認後才決定是否更新，不會直接更改學名表。送出失敗時，也可改用 IG 私訊或下載回報檔。");
     el("rSubjectLbl").textContent = L("回報主題（目前表單＋物種）");
     el("rCatLbl").textContent = L("問題類別");
     el("rDescLbl").textContent = L("問題說明（必填）");
     el("rDesc").placeholder = L("例如：照片不是這個種、中文名應為…、產地漏了…");
     el("rSrcLbl").textContent = L("依據來源（選填，如文獻或網站連結）");
     el("rContactLbl").textContent = L("回報者／聯絡方式（選填）");
-    el("rSubmit").textContent = L("直接送出回報");
-    el("rForm").textContent = L("");
+    if(!el("rSubmit").disabled) el("rSubmit").textContent = L("直接送出回報");
     el("rCopy").textContent = L("複製回報內容");
     el("rIG").textContent = L("前往 IG 私訊貼上送出");
     el("rDownload").textContent = L("下載回報檔");
@@ -2287,7 +2359,6 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
     sel.innerHTML = CATS.map(function(c){ return '<option value="' + c + '">' + L(c) + "</option>"; }).join("");
     if(cur) sel.value = cur;
     if(tableZh) el("rSubject").value = subjectText();
-    syncForm();
   }
   function reportText(){
     var lines = ["【節肢動物學名表問題回報】",
@@ -2304,19 +2375,10 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
     if(!el("rDesc").value.trim()){ toast(L("請先填寫問題說明")); el("rDesc").focus(); return false; }
     return true;
   }
-  function formUrl(){
-    var f = curForm(), cat = el("rCat").value, ci = CATS.indexOf(cat);
-    var desc = el("rDesc").value.trim();
-    if(cat === "資料缺漏補充" && desc) desc = f.missing + desc;
-    var pairs = [["usp","pp_url"],
-      [f.entry.subject, subjectText()],
-      [f.entry.cat, ci >= 0 ? f.cats[ci] : f.cats[f.cats.length - 1]],
-      [f.entry.desc, desc]];
-    if(el("rSrc").value.trim()) pairs.push([f.entry.src, el("rSrc").value.trim()]);
-    if(el("rContact").value.trim()) pairs.push([f.entry.contact, el("rContact").value.trim()]);
-    return f.url + "?" + pairs.map(function(kv){ return kv[0] + "=" + encodeURIComponent(kv[1]); }).join("&");
+  function setStatus(msg){
+    var s = el("rStatus");
+    s.textContent = msg; s.hidden = !msg;
   }
-  function syncForm(){ el("rForm").href = formUrl(); }
   btn.addEventListener("click", function(){
     tableZh = TABLE_ZH[modalKind] || "";
     latin = document.getElementById("mLatin").textContent.trim();
@@ -2326,7 +2388,7 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
     subject = subjectText();
     refreshLabels();
     el("rSubject").value = subject;
-    syncForm();
+    setStatus("");
     ov.hidden = false;
     el("rDesc").focus();
   });
@@ -2336,21 +2398,9 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape" && !ov.hidden){ e.stopPropagation(); close(); }
   }, true);
-  ["rCat","rDesc","rSrc","rContact"].forEach(function(id){
-    el(id).addEventListener("input", syncForm);
-    el(id).addEventListener("change", syncForm);
-  });
-  el("rForm").addEventListener("click", function(e){
-    if(!valid()){ e.preventDefault(); return; }
-    syncForm();
-  });
-  /* 直接送進 Google 表單（2026-12-18 Wei 要求不轉跳）：
+  /* 直接送進 Google 表單（2026-12-19 同步 GitHub 版，Wei 要求不轉跳）：
      POST 到 formResponse，no-cors 下回應不透明，只能確認請求已送出、
-     無法讀到 Google 是否受理；失敗才露出預填表單備用連結。 */
-  function setStatus(msg){
-    var s = el("rStatus");
-    s.textContent = msg; s.hidden = !msg;
-  }
+     無法讀到 Google 是否受理；失敗時提示改用 IG 私訊或下載回報檔。 */
   el("rSubmit").addEventListener("click", function(){
     if(!valid()) return;
     var f = curForm(), cat = el("rCat").value, ci = CATS.indexOf(cat);
@@ -2362,20 +2412,19 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
     body.append(f.entry.desc, desc);
     if(el("rSrc").value.trim()) body.append(f.entry.src, el("rSrc").value.trim());
     if(el("rContact").value.trim()) body.append(f.entry.contact, el("rContact").value.trim());
-    var btn = el("rSubmit");
-    btn.disabled = true; btn.textContent = L("送出中…"); setStatus("");
+    var sbtn = el("rSubmit");
+    sbtn.disabled = true; sbtn.textContent = L("送出中…"); setStatus("");
     fetch(f.url.replace(/\/viewform$/, "/formResponse"), {method:"POST", mode:"no-cors", body:body})
       .then(function(){
-        btn.textContent = L("已送出，謝謝回報");
+        sbtn.textContent = L("已送出，謝謝回報");
         setStatus(L("回報已送出，會在每週統整時討論，確認後才決定是否更新。"));
         toast(L("回報已送出，謝謝！"));
-        el("rDesc").value = ""; el("rSrc").value = ""; syncForm();
-        setTimeout(function(){ btn.disabled = false; btn.textContent = L("直接送出回報"); }, 3000);
+        el("rDesc").value = ""; el("rSrc").value = "";
+        setTimeout(function(){ sbtn.disabled = false; sbtn.textContent = L("直接送出回報"); }, 3000);
       })
       .catch(function(){
-        btn.disabled = false; btn.textContent = L("直接送出回報");
-        syncForm(); el("rForm").hidden = false;
-        setStatus(L("直接送出失敗，請改用下方「」備用連結，或複製內容傳 IG 私訊。"));
+        sbtn.disabled = false; sbtn.textContent = L("直接送出回報");
+        setStatus(L("直接送出失敗，請複製內容傳 IG 私訊，或下載回報檔傳送。"));
       });
   });
   el("rCopy").addEventListener("click", function(){
