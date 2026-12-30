@@ -10,20 +10,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+JP:wght@700;900&family=Noto+Serif+KR:wght@700;900&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#f1ddba; --bg2:#e4c793; --card:#f8ead0; --ink:#382613; --muted:#775c40;
-  --line:#d9bd8d; --green:#984a1a; --green-deep:#5a2d10; --amber:#8a4d0a; --amber-bg:#efd09a;
-  --chip:#e9cf9f; --mark:#eec25e; --shadow:0 1px 6px rgba(104,60,16,.16);
-  --toast-bg:#4a290e; --toast-ink:#f6e5c4;
-  --band:#e2c084; --band-alt:#e9cd9c; --card-alt:#f2ddb2;
-  --on-accent:#fff6e4; --gcount-bg:rgba(255,246,226,.82); --deco:#8f5c26; --deco2:#916631;
+  --bg:#dbe7f5; --bg2:#aec6e6; --card:#f2f6fc; --ink:#0f2340; --muted:#4a6285;
+  --line:#a8bdd8; --green:#1d4276; --green-deep:#0a1e3d; --amber:#8f6400; --amber-bg:#f7e5a1;
+  --chip:#d4e0f0; --mark:#f2c94c; --shadow:0 1px 6px rgba(10,30,61,.18);
+  --toast-bg:#0a1e3d; --toast-ink:#f7e5a1;
+  --band:#c2d4ee; --band-alt:#d3e0f2; --card-alt:#e4edf8;
+  --on-accent:#fdf6d8; --gcount-bg:rgba(240,246,253,.85); --deco:#b8912a; --deco2:#7d97bd;
 }
 body[data-theme="dark"]{
-  --bg:#211710; --bg2:#150e08; --card:#2d2115; --ink:#ecdabf; --muted:#b59672;
-  --line:#4c3921; --green:#a86428; --green-deep:#efc27e; --amber:#e2a65a; --amber-bg:#4a3317;
-  --chip:#3a2a18; --mark:#7c5716; --shadow:0 1px 6px rgba(0,0,0,.45);
-  --toast-bg:#e9d2a6; --toast-ink:#2b1c0d;
-  --band:#3f2d17; --band-alt:#342613; --card-alt:#342619;
-  --on-accent:#fff3de; --gcount-bg:rgba(18,11,5,.55); --deco:#7d5527; --deco2:#8f6c3e;
+  --bg:#0d1b33; --bg2:#060f22; --card:#16263f; --ink:#e9eff9; --muted:#9db0cc;
+  --line:#2e4568; --green:#2f5da3; --green-deep:#f0d47a; --amber:#eec95c; --amber-bg:#3d3418;
+  --chip:#1e3355; --mark:#8a6d1f; --shadow:0 1px 6px rgba(0,0,0,.5);
+  --toast-bg:#f0d47a; --toast-ink:#0a1830;
+  --band:#1c3157; --band-alt:#182a4d; --card-alt:#1a2c4a;
+  --on-accent:#fdf6d8; --gcount-bg:rgba(6,12,28,.55); --deco:#d4af37; --deco2:#5f7ba6;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -40,11 +40,25 @@ button{min-height:40px;cursor:pointer}
 .canopy svg g{fill:var(--deco)}
 .web g,.web line{stroke:var(--deco2)}
 .web circle{fill:var(--deco2)}
-header{position:relative;padding:34px 4px 6px;text-align:center}
+header{position:relative;padding:52px 18px 22px;text-align:center;margin-top:14px;border-radius:22px;overflow:hidden;
+  background:radial-gradient(circle at 18% 22%,rgba(240,201,78,.28) 0,transparent 34%),radial-gradient(circle at 84% 16%,rgba(240,201,78,.22) 0,transparent 30%),radial-gradient(circle at 68% 88%,rgba(120,160,220,.25) 0,transparent 40%),linear-gradient(160deg,#132c52 0%,#0a1e3d 55%,#060f22 100%);
+  color:#e9eff9;box-shadow:0 10px 30px rgba(6,15,34,.35);border:1px solid rgba(240,201,78,.35)}
+header::before,header::after{content:"✦ ✧ · ✦ · ✧ ✦ · ✧";position:absolute;left:0;right:0;color:#f0c94e;opacity:.55;
+  font-size:13px;letter-spacing:1.1em;pointer-events:none;white-space:nowrap;overflow:hidden}
+header::before{top:34px}
+header::after{bottom:8px;font-size:11px;opacity:.4}
 .web{position:absolute;top:6px;right:2px;width:92px;height:92px;opacity:.5;pointer-events:none}
-h1{font-family:"Noto Serif TC","Noto Serif SC","Noto Serif JP","Noto Serif KR",serif;font-weight:900;font-size:clamp(28px,6vw,40px);letter-spacing:.06em;margin:0;color:var(--green-deep)}
-.sub{margin:8px 0 0;color:var(--muted);font-size:14px}
-.sub b{color:var(--amber)}
+h1{font-family:"Noto Serif TC","Noto Serif SC","Noto Serif JP","Noto Serif KR",serif;font-weight:900;font-size:clamp(28px,6vw,40px);letter-spacing:.06em;margin:0;color:#f2c94c;text-shadow:0 2px 14px rgba(240,201,78,.35)}
+.ny-note{margin:10px 0 0;color:#f7e5a1;font-size:15px;font-weight:700;letter-spacing:.42em;text-indent:.42em}
+.sub{margin:8px 0 0;color:#c3d2ea;font-size:14px;line-height:1.7}
+.sub b{color:#f0c94e}
+header .iglink{background:rgba(240,246,253,.12);color:#f7e5a1;border-color:rgba(240,201,78,.45);box-shadow:none}
+header .iglink svg{color:#f0c94e}
+header .iglink .ig-sep{color:rgba(240,201,78,.5)}
+header .iglink .ig-note{color:#c3d2ea;background:rgba(240,246,253,.14)}
+header .langsel{background:rgba(240,246,253,.12);color:#f7e5a1;border-color:rgba(240,201,78,.45);box-shadow:none}
+header .langsel svg{color:#f0c94e}
+header .langsel select option{color:#0a1e3d}
 .iglink{position:absolute;top:6px;left:2px;z-index:2;display:inline-flex;align-items:center;gap:5px;
   min-height:28px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);
   background:var(--gcount-bg);color:var(--green-deep);text-decoration:none;
@@ -191,19 +205,19 @@ footer .fold-body{font-size:12.5px;line-height:1.8;color:var(--muted)}
 .photofilter.on{background:var(--green);border-color:var(--green);color:var(--on-accent);font-weight:700}
 
 /* photo detail sheet */
-#overlay{position:fixed;inset:0;z-index:60;background:rgba(24,14,6,.62);display:flex;align-items:flex-end;justify-content:center}
+#overlay{position:fixed;inset:0;z-index:60;background:rgba(6,15,34,.66);display:flex;align-items:flex-end;justify-content:center}
 #overlay[hidden]{display:none}
 .sheet{background:var(--card);color:var(--ink);width:min(680px,100%);max-height:94dvh;overflow-y:auto;border-radius:20px 20px 0 0;
   box-shadow:0 -8px 40px rgba(0,0,0,.35);position:relative;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
 @media(min-width:700px){#overlay{align-items:center;padding:24px}.sheet{border-radius:20px;max-height:92dvh}}
 #mClose{position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;
-  background:rgba(24,14,6,.55);color:#fff6e4;font-size:17px;line-height:1}
-.m-photo{background:#1d130b;min-height:200px;display:flex;align-items:center;justify-content:center}
+  background:rgba(6,15,34,.6);color:#fff6e4;font-size:17px;line-height:1}
+.m-photo{background:#0a1830;min-height:200px;display:flex;align-items:center;justify-content:center}
 .m-photo img{display:block;width:100%;max-height:54dvh;object-fit:contain}
-.m-sprite{background-repeat:no-repeat;background-color:#1d130b}
-.m-nophoto{padding:44px 28px 36px;text-align:center;color:#d8bd93}
-.m-nophoto .big{font-family:"Noto Serif TC","Noto Serif SC","Noto Serif JP","Noto Serif KR",serif;font-size:19px;font-weight:700;color:#f2ddb2;margin-bottom:8px}
+.m-sprite{background-repeat:no-repeat;background-color:#0a1830}
+.m-nophoto{padding:44px 28px 36px;text-align:center;color:#b9c9e2}
+.m-nophoto .big{font-family:"Noto Serif TC","Noto Serif SC","Noto Serif JP","Noto Serif KR",serif;font-size:19px;font-weight:700;color:#f0d47a;margin-bottom:8px}
 .m-nophoto p{margin:0;font-size:13.5px;line-height:1.75}
 .m-credit{font-size:11.5px;color:var(--muted);padding:8px 18px 0;line-height:1.6}
 .m-credit a{color:var(--green)}
@@ -235,7 +249,7 @@ footer .fold-body{font-size:12.5px;line-height:1.8;color:var(--muted)}
   background:var(--amber);color:#fff6e4;border:0;border-radius:12px 0 0 12px;padding:16px 9px;font-size:14px;font-weight:700;
   cursor:pointer;box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent}
 #reportBtn:active{transform:scale(.97)}
-#reportOverlay{position:fixed;inset:0;z-index:70;background:rgba(24,14,6,.62);display:flex;align-items:flex-end;justify-content:center}
+#reportOverlay{position:fixed;inset:0;z-index:70;background:rgba(6,15,34,.66);display:flex;align-items:flex-end;justify-content:center}
 #reportOverlay[hidden]{display:none}
 @media(min-width:700px){#reportOverlay{align-items:center;padding:24px}}
 .report-body{padding:20px 18px 22px}
@@ -248,6 +262,9 @@ footer .fold-body{font-size:12.5px;line-height:1.8;color:var(--muted)}
 .r-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .r-actions button,.r-actions a{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;min-height:46px;
   border-radius:12px;border:0;cursor:pointer;font-size:14.5px;font-weight:700;text-decoration:none;text-align:center;padding:6px 10px}
+#rSubmit{flex:1 1 100%;background:var(--green);color:var(--on-accent)}
+#rSubmit:disabled{opacity:.65;cursor:default}
+#rStatus{margin-top:12px}
 #rCopy{background:var(--chip);color:var(--green-deep);border:1px solid var(--line)}
 #rIG{background:var(--amber);color:#fff6e4}
 #rDownload{background:var(--chip);color:var(--green-deep);border:1px solid var(--line)}
@@ -301,7 +318,7 @@ body[data-theme="dark"] .watermark span{opacity:.15}
   .watermark span{font-size:20px}}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}.card:active{transform:none}body{transition:none}}
 .m-sprite{position:relative}
-.m-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e8dcc8;font-size:14px;letter-spacing:.08em;text-align:center;padding:12px}
+.m-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#dbe5f2;font-size:14px;letter-spacing:.08em;text-align:center;padding:12px}
 .m-loading.retry{cursor:pointer;text-decoration:underline}
 #more{text-align:center;padding:20px 0 4px}
 #more button{border:1px solid var(--line);background:var(--chip);color:var(--green-deep);border-radius:999px;padding:0 22px;font-size:14px;min-height:44px;box-shadow:var(--shadow)}
@@ -312,7 +329,7 @@ body[data-theme="dark"] .watermark span{opacity:.15}
 #toTop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));
   bottom:calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
   z-index:40;width:54px;height:54px;border-radius:50%;border:1px solid var(--line);
-  background:var(--green);color:var(--on-accent);box-shadow:0 6px 20px rgba(74,41,14,.32);
+  background:var(--green);color:var(--on-accent);box-shadow:0 6px 20px rgba(6,15,34,.35);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
   padding:0;transition:transform .15s}
 #toTop:active{transform:scale(.94)}
@@ -350,14 +367,19 @@ body[data-theme="dark"] .watermark span{opacity:.15}
 <div class="watermark" aria-hidden="true"><div class="wm-grid"><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span></div></div>
 <div class="canopy" aria-hidden="true">
 <svg viewBox="0 0 860 150" preserveAspectRatio="none">
-  <g fill="#a9713a">
-    <ellipse cx="60" cy="-30" rx="150" ry="70" opacity=".28"/>
-    <ellipse cx="260" cy="-55" rx="180" ry="80" opacity=".2"/>
-    <ellipse cx="520" cy="-40" rx="170" ry="75" opacity=".24"/>
-    <ellipse cx="760" cy="-30" rx="160" ry="70" opacity=".28"/>
-    <path d="M120 0 q6 55 -8 92 q-14-38 -6-92z" opacity=".35"/>
-    <path d="M700 0 q8 60 -6 104 q-16-44 -8-104z" opacity=".35"/>
-    <path d="M430 0 q5 42 -6 72 q-12-30 -5-72z" opacity=".3"/>
+  <g stroke="#d4af37" stroke-width="1.6" opacity=".5">
+    <path d="M110 8 v34 M88 18 l30 18 M132 18 l-30 18 M96 42 l14-12 M124 42 l-14-12"/>
+    <path d="M700 4 v40 M674 16 l38 22 M726 16 l-38 22 M682 48 l18-14 M718 48 l-18-14"/>
+    <path d="M430 2 v26 M412 10 l28 16 M448 10 l-28 16"/>
+  </g>
+  <g fill="#f0c94e">
+    <circle cx="110" cy="52" r="2.6"/><circle cx="700" cy="56" r="2.6"/><circle cx="430" cy="38" r="2.2"/>
+    <circle cx="230" cy="26" r="1.8" opacity=".8"/><circle cx="330" cy="52" r="1.4" opacity=".7"/>
+    <circle cx="560" cy="30" r="1.8" opacity=".8"/><circle cx="620" cy="66" r="1.4" opacity=".7"/>
+    <circle cx="60" cy="80" r="1.5" opacity=".7"/><circle cx="790" cy="84" r="1.5" opacity=".7"/>
+    <path d="M270 66 l2.2 5.4 5.4 2.2-5.4 2.2-2.2 5.4-2.2-5.4-5.4-2.2 5.4-2.2z" opacity=".85"/>
+    <path d="M590 92 l1.8 4.4 4.4 1.8-4.4 1.8-1.8 4.4-1.8-4.4-4.4-1.8 4.4-1.8z" opacity=".8"/>
+    <path d="M180 110 l1.6 3.9 3.9 1.6-3.9 1.6-1.6 3.9-1.6-3.9-3.9-1.6 3.9-1.6z" opacity=".75"/>
   </g>
 </svg>
 </div>
@@ -380,14 +402,15 @@ body[data-theme="dark"] .watermark span{opacity:.15}
     </select>
   </label>
   <svg class="web" viewBox="0 0 100 100" aria-hidden="true">
-    <g stroke="#b0824f" fill="none" stroke-width="1">
+    <g stroke="#d4af37" fill="none" stroke-width="1">
       <path d="M100 0 L30 70 M100 0 L55 88 M100 0 L12 38 M100 0 L78 96"/>
       <path d="M88 12 Q76 24 66 20 M76 26 Q60 44 44 38 M62 42 Q42 66 22 56 M48 60 Q26 88 8 76"/>
     </g>
-    <line x1="55" y1="88" x2="55" y2="98" stroke="#b0824f"/>
-    <circle cx="55" cy="99" r="2.4" fill="#b0824f"/>
+    <line x1="55" y1="88" x2="55" y2="98" stroke="#d4af37"/>
+    <circle cx="55" cy="99" r="2.4" fill="#d4af37"/>
   </svg>
   <h1 id="h1">節肢動物學名表</h1>
+  <p class="ny-note">2027 新年快樂</p>
   <p class="sub" id="sub">捕鳥蛛共 <b>1,436</b> 條 · <b>1,217</b> 條詳細版（627 條查證照片、13 條查證不足）· 986 條有性格標註 · 依學名屬名分區 · 點卡片看照片、產地環境、成體展足與性格</p>
 </header>
 
@@ -534,7 +557,7 @@ body[data-theme="dark"] .watermark span{opacity:.15}
 
 <div id="reportOverlay" hidden>
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rTitle">
-    <button type="button" id="rClose" aria-label="關閉" style="position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:rgba(24,14,6,.55);color:#fff6e4;font-size:17px;line-height:1">✕</button>
+    <button type="button" id="rClose" aria-label="關閉" style="position:absolute;top:10px;right:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:0;cursor:pointer;background:rgba(6,15,34,.6);color:#fff6e4;font-size:17px;line-height:1">✕</button>
     <div class="report-body">
       <h2 id="rTitle">問題回報</h2>
       <p class="r-note" id="rNote"></p>
@@ -2357,7 +2380,7 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
     el("rDesc").placeholder = L("例如：照片不是這個種、中文名應為…、產地漏了…");
     el("rSrcLbl").textContent = L("依據來源（選填，如文獻或網站連結）");
     el("rContactLbl").textContent = L("回報者／聯絡方式（選填）");
-    el("rSubmit").textContent = L("直接送出回報");
+    if(!el("rSubmit").disabled) el("rSubmit").textContent = L("直接送出回報");
     el("rCopy").textContent = L("複製回報內容");
     el("rIG").textContent = L("前往 IG 私訊貼上送出");
     el("rDownload").textContent = L("下載回報檔");
@@ -2381,6 +2404,10 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
     if(!el("rDesc").value.trim()){ toast(L("請先填寫問題說明")); el("rDesc").focus(); return false; }
     return true;
   }
+  function setStatus(msg){
+    var s = el("rStatus");
+    s.textContent = msg; s.hidden = !msg;
+  }
   btn.addEventListener("click", function(){
     tableZh = TABLE_ZH[modalKind] || "";
     latin = document.getElementById("mLatin").textContent.trim();
@@ -2400,13 +2427,9 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
   document.addEventListener("keydown", function(e){
     if(e.key === "Escape" && !ov.hidden){ e.stopPropagation(); close(); }
   }, true);
-  /* 直接送進 Google 表單（Wei 要求不轉跳）：
+  /* 直接送進 Google 表單（2026-12-19 同步 GitHub 版，Wei 要求不轉跳）：
      POST 到 formResponse，no-cors 下回應不透明，只能確認請求已送出、
      無法讀到 Google 是否受理；失敗時提示改用 IG 私訊或下載回報檔。 */
-  function setStatus(msg){
-    var s = el("rStatus");
-    s.textContent = msg; s.hidden = !msg;
-  }
   el("rSubmit").addEventListener("click", function(){
     if(!valid()) return;
     var f = curForm(), cat = el("rCat").value, ci = CATS.indexOf(cat);
@@ -2418,17 +2441,17 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
     body.append(f.entry.desc, desc);
     if(el("rSrc").value.trim()) body.append(f.entry.src, el("rSrc").value.trim());
     if(el("rContact").value.trim()) body.append(f.entry.contact, el("rContact").value.trim());
-    var btn = el("rSubmit");
-    btn.disabled = true; btn.textContent = L("送出中…"); setStatus("");
+    var sbtn = el("rSubmit");
+    sbtn.disabled = true; sbtn.textContent = L("送出中…"); setStatus("");
     fetch(f.url.replace(/\/viewform$/, "/formResponse"), {method:"POST", mode:"no-cors", body:body})
       .then(function(){
-        btn.textContent = reviewText("已嘗試傳送", "Submission attempted", "送信を試みました", "전송 시도 완료");
+        sbtn.textContent = reviewText("已嘗試傳送", "Submission attempted", "送信を試みました", "전송 시도 완료");
         setStatus(reviewText("無法確認表單是否收件。內容已保留，可複製或下載備份。", "Receipt unconfirmed. Your text is kept — you can copy it or download a backup.", "受理は未確認です。内容は保持されています。コピーまたはバックアップのダウンロードができます。", "접수 여부는 확인할 수 없습니다. 내용은 유지되며, 복사하거나 백업으로 저장할 수 있습니다."));
-        toast(btn.textContent);
-        setTimeout(function(){ btn.disabled = false; btn.textContent = L("直接送出回報"); }, 3000);
+        toast(sbtn.textContent);
+        setTimeout(function(){ sbtn.disabled = false; sbtn.textContent = L("直接送出回報"); }, 3000);
       })
       .catch(function(){
-        btn.disabled = false; btn.textContent = L("直接送出回報");
+        sbtn.disabled = false; sbtn.textContent = L("直接送出回報");
         setStatus(L("直接送出失敗，請複製內容傳 IG 私訊，或下載回報檔傳送。"));
       });
   });
