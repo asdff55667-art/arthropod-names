@@ -32,7 +32,7 @@ body{margin:0;background:linear-gradient(180deg,var(--bg2),var(--bg) 320px);colo
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));min-height:100vh;transition:background .3s,color .3s}
 button,input{font:inherit}
 button{min-height:40px;cursor:pointer}
-.wrap{max-width:920px;margin:0 auto;padding:0 16px 48px;position:relative}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 48px;position:relative;z-index:1}
 
 /* canopy leaves */
 .canopy{position:absolute;top:0;left:0;right:0;height:150px;overflow:hidden;pointer-events:none;opacity:.4}
@@ -43,13 +43,25 @@ button{min-height:40px;cursor:pointer}
 header{position:relative;padding:52px 18px 22px;text-align:center;margin-top:14px;border-radius:22px;overflow:hidden;
   background:radial-gradient(circle at 18% 22%,rgba(240,201,78,.28) 0,transparent 34%),radial-gradient(circle at 84% 16%,rgba(240,201,78,.22) 0,transparent 30%),radial-gradient(circle at 68% 88%,rgba(120,160,220,.25) 0,transparent 40%),linear-gradient(160deg,#132c52 0%,#0a1e3d 55%,#060f22 100%);
   color:#e9eff9;box-shadow:0 10px 30px rgba(6,15,34,.35);border:1px solid rgba(240,201,78,.35)}
+/* single full-bleed 2027 watermark inside the deep-blue header block only */
+.hdr-wm{position:absolute;inset:0;z-index:0;display:flex;align-items:center;justify-content:center;overflow:hidden;pointer-events:none}
+.hdr-wm span{font-family:Georgia,"Times New Roman",serif;font-weight:700;line-height:1;white-space:nowrap;
+  font-size:clamp(120px,34vw,330px);letter-spacing:.04em;color:#e8b923;opacity:.22}
+header h1,header .sub,header .fwbtn{position:relative;z-index:1}
 header::before,header::after{content:"✦ ✧ · ✦ · ✧ ✦ · ✧";position:absolute;left:0;right:0;color:#f0c94e;opacity:.55;
   font-size:13px;letter-spacing:1.1em;pointer-events:none;white-space:nowrap;overflow:hidden}
 header::before{top:34px}
 header::after{bottom:8px;font-size:11px;opacity:.4}
 .web{position:absolute;top:6px;right:2px;width:92px;height:92px;opacity:.5;pointer-events:none}
 h1{font-family:"Noto Serif TC","Noto Serif SC","Noto Serif JP","Noto Serif KR",serif;font-weight:900;font-size:clamp(28px,6vw,40px);letter-spacing:.06em;margin:0;color:#f2c94c;text-shadow:0 2px 14px rgba(240,201,78,.35)}
-.ny-note{margin:10px 0 0;color:#f7e5a1;font-size:15px;font-weight:700;letter-spacing:.42em;text-indent:.42em}
+/* fireworks */
+#fwCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:35;pointer-events:none}
+.fwbtn{margin:14px auto 0;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 16px;border-radius:999px;
+  border:1px solid rgba(240,201,78,.55);background:rgba(240,246,253,.12);color:#f7e5a1;font-size:13.5px;font-weight:700;
+  letter-spacing:.14em;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fwbtn svg{flex:none;color:#f0c94e}
+.fwbtn:active{transform:scale(.96)}
+@media (prefers-reduced-motion:reduce){.fwbtn:active{transform:none}}
 .sub{margin:8px 0 0;color:#c3d2ea;font-size:14px;line-height:1.7}
 .sub b{color:#f0c94e}
 header .iglink{background:rgba(240,246,253,.12);color:#f7e5a1;border-color:rgba(240,201,78,.45);box-shadow:none}
@@ -364,6 +376,7 @@ body[data-theme="dark"] .watermark span{opacity:.15}
 </style>
 </head>
 <body>
+<canvas id="fwCanvas" aria-hidden="true"></canvas>
 <div class="watermark" aria-hidden="true"><div class="wm-grid"><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span><span>Wei的蜘蛛日記</span></div></div>
 <div class="canopy" aria-hidden="true">
 <svg viewBox="0 0 860 150" preserveAspectRatio="none">
@@ -386,6 +399,7 @@ body[data-theme="dark"] .watermark span{opacity:.15}
 
 <div class="wrap">
 <header>
+  <div class="hdr-wm" aria-hidden="true"><span>2027</span></div>
   <a class="iglink" href="https://www.instagram.com/asdff_55667/" target="_blank" rel="noopener noreferrer" aria-label="Instagram：Wei的蜘蛛日記｜協助調整（@asdff_55667）">
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
     <span>Wei的蜘蛛日記</span><span class="ig-sep" aria-hidden="true">｜</span><span class="ig-note" id="igNote">協助調整</span>
@@ -410,8 +424,11 @@ body[data-theme="dark"] .watermark span{opacity:.15}
     <circle cx="55" cy="99" r="2.4" fill="#d4af37"/>
   </svg>
   <h1 id="h1">節肢動物學名表</h1>
-  <p class="ny-note">2027 新年快樂</p>
   <p class="sub" id="sub">捕鳥蛛共 <b>1,436</b> 條 · <b>1,217</b> 條詳細版（627 條查證照片、13 條查證不足）· 986 條有性格標註 · 依學名屬名分區 · 點卡片看照片、產地環境、成體展足與性格</p>
+  <button type="button" class="fwbtn" id="fwBtn">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2.5v3.2M12 18.3v3.2M2.5 12h3.2M18.3 12h3.2M5.2 5.2l2.3 2.3M16.5 16.5l2.3 2.3M18.8 5.2l-2.3 2.3M7.5 16.5l-2.3 2.3"/><circle cx="12" cy="12" r="2.1"/></svg>
+    <span id="fwLbl">放煙火</span>
+  </button>
 </header>
 
 <nav class="tabs" role="tablist" aria-label="選擇學名表">
@@ -2488,6 +2505,116 @@ if(window.matchMedia("(min-width:700px)").matches) qEl.focus();
   refreshLabels();
   var prevRefresh = window.__refreshLang;
   window.__refreshLang = function(){ if(prevRefresh) prevRefresh(); refreshLabels(); };
+})();
+</script>
+<script>
+/* 煙火特效：深夜藍金配色；開場慶祝一輪後轉為頁首上方偶爾小放，
+   「放煙火」按鈕隨時再放一輪；prefers-reduced-motion 時不自動施放。 */
+(function(){
+  if(window.UI_DICT) Object.assign(UI_DICT, {"放煙火":["Launch fireworks","花火を打ち上げる","불꽃놀이"]});
+  var canvas = document.getElementById("fwCanvas");
+  var btn = document.getElementById("fwBtn"), lbl = document.getElementById("fwLbl");
+  if(!canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0;
+  function resize(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var COLORS = ["#f2c94c","#f0d47a","#ffe9a8","#fff6d8","#8fb8f2","#bcd4f7","#f7a56b"];
+  var rockets = [], sparks = [], running = false, ambientTimer = null, ambientUntil = 0;
+
+  function pick(a){ return a[Math.floor(Math.random() * a.length)]; }
+  function launch(tx, ty){
+    if(sparks.length > 700) return;
+    rockets.push({x:tx + (Math.random() * 36 - 18), y:H + 6, tx:tx, ty:ty,
+      vy:-(10 + Math.random() * 3.5), hue:pick(COLORS)});
+    start();
+  }
+  function explode(x, y, hue){
+    if(sparks.length > 850) return;
+    var n = 62 + Math.floor(Math.random() * 44), type = Math.random(), i, ang, sp;
+    for(i = 0; i < n; i++){
+      if(type < 0.22){ ang = (i / n) * Math.PI * 2; sp = 4.4 + Math.random() * 0.6; }
+      else { ang = Math.random() * Math.PI * 2; sp = 1 + Math.pow(Math.random(), 0.55) * 5.6; }
+      sparks.push({x:x, y:y, px:x, py:y,
+        vx:Math.cos(ang) * sp, vy:Math.sin(ang) * sp,
+        life:1, decay:0.006 + Math.random() * 0.011,
+        size:1.1 + Math.random() * 1.7,
+        color:Math.random() < 0.78 ? hue : pick(COLORS),
+        grav:type >= 0.55 ? 0.028 : 0.045,
+        flick:Math.random() < 0.35});
+    }
+  }
+  function frame(){
+    ctx.clearRect(0, 0, W, H);
+    var i, r, s;
+    for(i = rockets.length - 1; i >= 0; i--){
+      r = rockets[i];
+      r.x += (r.tx - r.x) * 0.02;
+      r.y += r.vy; r.vy += 0.12;
+      ctx.globalAlpha = 0.9; ctx.strokeStyle = r.hue; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(r.x, r.y + 14); ctx.lineTo(r.x, r.y); ctx.stroke();
+      if(Math.random() < 0.6){
+        ctx.globalAlpha = 0.5; ctx.fillStyle = "#ffe9a8";
+        ctx.fillRect(r.x + (Math.random() * 6 - 3), r.y + 10 + Math.random() * 8, 1.4, 1.4);
+      }
+      if(r.vy >= -1.2 || r.y <= r.ty){ rockets.splice(i, 1); explode(r.x, r.y, r.hue); }
+    }
+    ctx.globalCompositeOperation = "lighter";
+    for(i = sparks.length - 1; i >= 0; i--){
+      s = sparks[i];
+      s.px = s.x; s.py = s.y;
+      s.x += s.vx; s.y += s.vy;
+      s.vx *= 0.985; s.vy = s.vy * 0.985 + s.grav;
+      s.life -= s.decay;
+      if(s.life <= 0){ sparks.splice(i, 1); continue; }
+      var a = s.life;
+      if(s.flick && Math.random() < 0.3) a *= 0.35;
+      ctx.globalAlpha = a; ctx.strokeStyle = s.color; ctx.lineWidth = s.size;
+      ctx.beginPath(); ctx.moveTo(s.px, s.py); ctx.lineTo(s.x, s.y); ctx.stroke();
+    }
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = 1;
+    if(rockets.length || sparks.length) requestAnimationFrame(frame);
+    else { running = false; ctx.clearRect(0, 0, W, H); }
+  }
+  function start(){ if(!running){ running = true; requestAnimationFrame(frame); } }
+  function volley(n){
+    for(var i = 0; i < n; i++){
+      (function(k){
+        setTimeout(function(){
+          if(document.hidden) return;
+          launch(W * (0.14 + Math.random() * 0.72), H * (0.10 + Math.random() * 0.30));
+        }, k * 240);
+      })(i);
+    }
+  }
+  function scheduleAmbient(){
+    if(ambientTimer) clearTimeout(ambientTimer);
+    ambientTimer = setTimeout(function(){
+      ambientTimer = null;
+      if(Date.now() > ambientUntil) return;
+      if(!document.hidden) launch(W * (0.12 + Math.random() * 0.76), H * (0.08 + Math.random() * 0.30));
+      scheduleAmbient();
+    }, 3400 + Math.random() * 2400);
+  }
+  function refreshLbl(){ if(lbl) lbl.textContent = L("放煙火"); }
+  if(btn) btn.addEventListener("click", function(){ volley(4); });
+  var prevRefresh = window.__refreshLang;
+  window.__refreshLang = function(){ if(prevRefresh) prevRefresh(); refreshLbl(); };
+  refreshLbl();
+  if(!reduce){
+    volley(5);
+    ambientUntil = Date.now() + 26000;
+    scheduleAmbient();
+  }
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4d92d169b52d498faa544cc6d731c28e"}'></script><!-- End Cloudflare Web Analytics -->
